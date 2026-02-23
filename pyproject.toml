@@ -1,11 +1,18 @@
 [project]
 name = "langchain-learn"
 version = "0.1.0"
-description = "Add your description here"
+description = "LangChain 学习项目 - 语义搜索与 RAG 实现"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "langchain>=0.3.25",
     "langchain-community>=0.4.1",
-    "pypdf>=6.6.0",
-    "ruff>=0.14.13",
+    "langchain-core>=1.2.7",
+    "langchain-google-genai>=4.2.0",
+    "langchain-text-splitters>=1.1.1",
+    "beautifulsoup4>=4.13.4",
+    "pypdf>=6.7.2",
+    "python-dotenv>=1.2.1",
+    "ruff>=0.15.2",
+    "httpx[socks]>=0.28.1",
 ]

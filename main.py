@@ -1,41 +1,50 @@
-import pprint
+"""
+LangChain 学习项目 - 统一入口
 
-from langchain_community.document_loaders import PyPDFLoader
-from langchain_core.documents import Document
-from langchain_text_splitters import RecursiveCharacterTextSplitter
+提供交互式菜单，选择运行不同的学习模块：
+1. 语义搜索 (Semantic Search)
+2. RAG (Retrieval-Augmented Generation)
+"""
 
-documents = [
-    Document(
-        page_content="Hello, world!",
-        metadata={
-            "source": "test.txt",
-            "author": "John Doe",
-            "date": "2021-01-01",
-        },
-    ),
-    Document(
-        page_content="Hello, world!",
-        metadata={
-            "source": "test.txt",
-            "author": "John Doe",
-            "date": "2021-01-01",
-        },
-    ),
-]
+import sys
 
-file_path = "./ai-engineer-roadmap_qeny18.pdf"
+from dotenv import load_dotenv
 
-loader = PyPDFLoader(file_path)
-docs = loader.load()
+load_dotenv()
 
-text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000,chunk_overlap=200,add_start_index=True)
+MENU = """
+============================================================
+  LangChain 学习项目
+============================================================
 
-def main():
-    pprint.pprint(len(docs))
-    pprint.pprint(documents)
+  请选择要运行的模块:
 
-    pprint.pprint(f"{docs[0].page_content[:200]}\n")
-    pprint.pprint(docs[0].metadata)
+  1. 语义搜索 (Semantic Search)
+  2. RAG (Retrieval-Augmented Generation)
+  0. 退出
+
+============================================================
+"""
+
+
+def main() -> None:
+    while True:
+        print(MENU)
+        choice = input("  请输入选项 (0-2): ").strip()
+
+        if choice == "1":
+            from langchain.semantic_search import main as run_semantic_search
+
+            run_semantic_search()
+        elif choice == "2":
+            from langchain.rag import main as run_rag
+
+            run_rag()
+        elif choice == "0":
+            print("\n  再见!")
+            sys.exit(0)
+        else:
+            print(f"\n  无效选项: {choice}")
 
 
 if __name__ == "__main__":
